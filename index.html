@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MY STUDY">
+<link rel="manifest" href="manifest.webmanifest">
+<title>MY STUDY PLANNER</title>
+<style>
+:root{--pink:#f3dce7;--pink2:#fff3f8;--ink:#514851;--muted:#948994;--line:#eee7ec;--white:#fff;--blue:#e2effb;--lav:#eee8fb;--green:#e5f2e7;--gray:#eef0f2;--shadow:0 5px 22px #745b6b12}
+*{box-sizing:border-box}body{margin:0;background:#fffafd;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0}
+header{position:sticky;top:0;z-index:5;background:#fffafdf2;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 16px calc(10px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:15px;letter-spacing:.12em;font-weight:800}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.2em;margin-top:3px}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}.nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#fffdfef2;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.nav button{background:none;color:#a69ba5;font-size:10px;display:grid;gap:4px;justify-items:center;min-width:54px}.nav button b{font-size:19px;font-weight:500}.nav button.active{color:#bd7897}
+h1{font-size:23px;margin:8px 0 4px}h2{font-size:16px;margin:0 0 12px}p.sub{font-size:12px;color:var(--muted);margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(135deg,#fff1f7,#fff 75%);border:1px solid #f2e1e9;border-radius:22px;padding:20px;margin:10px 0 16px}
+.hero .eyebrow{font-size:10px;letter-spacing:.18em;color:#b47d97}.hero strong{font-size:34px;display:block;margin:4px 0}.hero span{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:10px 11px;outline:none}input:focus,textarea:focus{border-color:#d9a9bf}textarea{min-height:76px;resize:vertical}
+label{font-size:11px;color:var(--muted);display:block;margin:9px 0 5px}.tiny{font-size:11px;color:var(--muted)}.btn{background:#f2dce7;color:#765368;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:700}.btn.secondary{background:#f6f2f5;color:#756b74}.btn.danger{background:#fff0f1;color:#ad6972}.btn.small{padding:7px 10px;font-size:11px}
+.subject{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f4eff2}.subject:last-child{border:0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dow{text-align:center;font-size:10px;color:var(--muted);padding:5px 0}.date{min-height:66px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 3px;text-align:left;font-size:11px}.date.out{opacity:.25}.date:disabled{opacity:.25}.date.selected{border:2px solid #d49ab4;background:#fff5f9}.date.todaytime:after{content:"";display:block;width:5px;height:5px;border-radius:50%;background:#c78ca8;margin:4px auto 0}.date .mins{font-size:9px;color:#a17b90;display:block;margin-top:5px}
+.monthtitle{text-align:center;font-weight:700;font-size:13px;margin:12px 0 8px}
+.task{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f3eef1}.task:last-child{border:0}.task input[type=checkbox]{width:18px;height:18px;accent-color:#c78ca8}.task.done .taskname{text-decoration:line-through;color:#aaa}.taskname{flex:1;font-size:13px}.pill{font-size:10px;background:#f8eff3;border-radius:20px;padding:4px 8px;color:#9b7186}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}.metric b{font-size:20px;display:block}.metric span{font-size:10px;color:var(--muted)}
+.barwrap{height:110px;display:flex;align-items:end;gap:3px;overflow-x:auto;padding:8px 2px}.barcol{min-width:13px;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%}.bar{width:75%;min-height:2px;background:#e7bfd0;border-radius:5px 5px 1px 1px}.barcol small{font-size:8px;color:#9b9099;margin-top:4px}
+.rating button{background:#f7f3f6;border:1px solid var(--line);border-radius:10px;padding:8px 13px;color:#9b9099}.rating button.on{background:#f5e1eb;border-color:#d9a9bf;color:#855b72}
+.hidden{display:none!important}.empty{font-size:12px;color:var(--muted);text-align:center;padding:18px}
+footer.note{font-size:10px;color:#aaa;text-align:center;margin:24px 0}
+@media(min-width:620px){main{padding-top:24px}.date{min-height:78px;padding:8px}.nav{max-width:760px;margin:auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header><div class="brand">MY STUDY PLANNER<small>SMALL STEPS, BIG DREAMS</small></div><span class="pill" id="saveState">自動保存</span></header>
+<main id="app"></main>
+<nav class="nav">
+<button data-page="home" class="active"><b>⌂</b>ホーム</button>
+<button data-page="calendar"><b>▦</b>カレンダー</button>
+<button data-page="graph"><b>▥</b>グラフ</button>
+<button data-page="review"><b>♡</b>振り返り</button>
+<button data-page="data"><b>⚙</b>データ</button>
+</nav>
+<script>
+const KEY='my_study_planner_v2';
+const subjects=[['国語','#f3dce7'],['数学','#e2effb'],['英語','#eee8fb'],['理科','#e5f2e7'],['社会','#eef0f2']];
+const start='2026-12-12',end='2027-01-13';
+let state=load(),page='home',selected='2026-12-12',graphMode='daily';
+function fresh(){return {targets:{国語:'',数学:'',英語:'',理科:'',社会:''},totalTarget:'350',days:{},reflection:{hard:'',improved:'',next:'',free:''}}}
+function load(){try{return {...fresh(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return fresh()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));let s=document.getElementById('saveState');if(s)s.textContent='保存済み ✓'}
+function day(d){if(!state.days[d])state.days[d]={schedule:'',goal:'',rating:'',targetH:'',targetM:'',actualH:'',actualM:'',memo:'',tasks:Object.fromEntries(subjects.map(([s])=>[s,[]]))};subjects.forEach(([s])=>state.days[d].tasks[s]??=[]);return state.days[d]}
+function mins(x){return (+x.actualH||0)*60+(+x.actualM||0)}
+function fmt(m){return `${Math.floor(m/60)}時間${m%60}分`}
+function dates(){let a=[];for(let t=new Date(start+'T12:00:00');t<=new Date(end+'T12:00:00');t.setDate(t.getDate()+1))a.push(t.toISOString().slice(0,10));return a}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function field(label,key,val,type='text'){return `<label>${label}</label><input data-key="${key}" value="${esc(val)}" type="${type}">`}
+function timeInputs(prefix,h,m){return `<div class="row"><div class="grow"><label>時間</label><input type="number" min="0" data-key="${prefix}H" value="${esc(h)}" placeholder="0"></div><div class="grow"><label>分</label><input type="number" min="0" max="59" data-key="${prefix}M" value="${esc(m)}" placeholder="0"></div></div>`}
+function monthGrid(y,m,active=true){let first=new Date(y,m-1,1),offset=(first.getDay()+6)%7,days=new Date(y,m,0).getDate();let out='<div class="calendar">'+['月','火','水','木','金','土','日'].map(x=>`<div class="dow">${x}</div>`).join('');for(let i=0;i<offset;i++)out+='<div></div>';for(let n=1;n<=days;n++){let d=`${y}-${String(m).padStart(2,'0')}-${String(n).padStart(2,'0')}`,ok=d>=start&&d<=end,t=state.days[d],mm=t?mins(t):0;out+=`<button class="date ${d===selected?'selected':''} ${mm?'todaytime':''}" ${ok?'data-date="'+d+'"':'disabled'}><span>${n}</span>${mm?`<span class="mins">${fmt(mm)}</span>`:''}</button>`}return out+'</div>'}
+function total(){return dates().reduce((a,d)=>a+mins(day(d)),0)}
+function home(){let m=total();return `<h1>おかえりなさい ♡</h1><p class="sub">今日の一歩を、未来の自分へ。</p><section class="hero"><div class="eyebrow">YOUR GOAL</div><strong>${esc(state.totalTarget||'350')} 点以上</strong><span>目標に向かって、少しずつ進もう。</span></section>
+<div class="grid2"><div class="metric"><b>${fmt(m)}</b><span>期間中の勉強時間</span></div><div class="metric"><b>${dates().filter(d=>mins(day(d))>0).length} 日</b><span>記録した日数</span></div></div>
+<section class="card"><h2>目標点数</h2>${subjects.map(([s,c])=>`<div class="subject"><div><i class="dot" style="background:${c}"></i>${s}</div><input type="number" min="0" max="100" data-target="${s}" value="${esc(state.targets[s])}" placeholder="点数"></div>`).join('')}<label>合計目標点数</label><input type="number" data-total-target value="${esc(state.totalTarget)}" placeholder="350"></section>
+<section class="card"><div class="row between"><h2>勉強時間の記録</h2><button class="btn small secondary" data-go="graph">グラフを見る</button></div><div class="barwrap">${dates().map(d=>{let v=mins(day(d));return `<div class="barcol"><div class="bar" style="height:${Math.max(2,Math.min(100,v/180*100))}%"></div><small>${+d.slice(-2)}</small></div>`}).join('')}</div></section>
+<section class="card"><div class="row between"><h2>学習カレンダー</h2><button class="btn small secondary" data-go="calendar">全体を見る</button></div><div class="monthtitle">2026年12月</div>${monthGrid(2026,12)}<div class="monthtitle">2027年1月</div>${monthGrid(2027,1)}</section>`}
+function calendar(){return `<h1>カレンダー</h1><p class="sub">12月12日〜1月13日｜日付をタップして記録しよう。</p><section class="card"><div class="monthtitle">2026年12月</div>${monthGrid(2026,12)}<div class="monthtitle">2027年1月</div>${monthGrid(2027,1)}</section>`}
+function dayPage(d){let x=day(d);return `<div class="row between"><button class="btn secondary small" data-go="calendar">← カレンダー</button><span class="pill">${d}</span></div><h1>${+d.slice(-2)}日の記録</h1><p class="sub">${d.slice(0,4)}年${+d.slice(5,7)}月</p><section class="card"><h2>今日の予定</h2><textarea data-field="schedule" placeholder="学校・部活・予定など">${esc(x.schedule)}</textarea><label>今日の目標</label><textarea data-field="goal" placeholder="今日やること・意識すること">${esc(x.goal)}</textarea><label>今日の自己評価</label><div class="rating row">${['○','△','×'].map(r=>`<button data-rating="${r}" class="${x.rating===r?'on':''}">${r}</button>`).join('')}</div><h2 style="margin-top:18px">目標勉強時間</h2>${timeInputs('target',x.targetH,x.targetM)}</section>
+<section class="card"><div class="row between"><h2>今日のタスク</h2><span class="tiny">教科ごとに自由に追加</span></div>${subjects.map(([s,c])=>`<div style="background:${c};border-radius:12px;padding:10px;margin:10px 0"><b style="font-size:13px">${s}</b><div>${x.tasks[s].map((t,i)=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-check="${s}|${i}" ${t.done?'checked':''}><span class="taskname">${esc(t.name)}</span><button class="tiny" data-edit="${s}|${i}">編集</button><button class="tiny" data-delete="${s}|${i}">削除</button></div>`).join('')||'<div class="tiny" style="padding:7px 0">タスクはまだありません</div>'}</div><div class="row" style="margin-top:8px"><input data-newtask="${s}" placeholder="${s}のタスクを入力"><button class="btn small" data-add="${s}">追加</button></div></div>`).join('')}</section>
+<section class="card"><h2>実際に勉強した時間</h2>${timeInputs('actual',x.actualH,x.actualM)}<label>メモ</label><textarea data-field="memo" placeholder="気づいたこと・明日へのメモ">${esc(x.memo)}</textarea></section>`}
+function graph(){let ds=dates(),weeks=[];for(let i=0;i<ds.length;i+=7)weeks.push(ds.slice(i,i+7));let vals=graphMode==='daily'?ds:weeks.map(w=>w[0]+'〜'+w[w.length-1]),nums=graphMode==='daily'?ds.map(d=>mins(day(d))):weeks.map(w=>w.reduce((a,d)=>a+mins(day(d)),0));let max=Math.max(60,...nums);return `<h1>勉強時間グラフ</h1><p class="sub">記録した時間を振り返ろう。</p><div class="row"><button class="btn ${graphMode==='daily'?'':'secondary'}" data-mode="daily">日別</button><button class="btn ${graphMode==='weekly'?'':'secondary'}" data-mode="weekly">週別</button></div><section class="card"><h2>合計：${fmt(total())}</h2><div class="barwrap" style="height:180px">${nums.map((n,i)=>`<div class="barcol"><div class="bar" style="height:${Math.max(2,n/max*155)}px"></div><small>${graphMode==='daily'?vals[i].slice(-2):'W'+(i+1)}</small></div>`).join('')}</div><p class="tiny">${graphMode==='daily'?'日付の数字は日付を表します。':'週ごとの合計時間です。'}</p></section>`}
+function review(){let r=state.reflection;return `<h1>振り返り</h1><p class="sub">ここまでの頑張りを言葉にしてみよう。</p><div class="grid2"><div class="metric"><b>${fmt(total())}</b><span>合計勉強時間</span></div><div class="metric"><b>${dates().filter(d=>day(d).rating).length} 日</b><span>自己評価をつけた日</span></div></div><section class="card"><h2>毎日の自己評価</h2>${dates().map(d=>day(d).rating?`<div class="row between" style="padding:6px 0;border-bottom:1px solid #f3eef1"><span class="tiny">${d}</span><b>${day(d).rating}</b></div>`:'').join('')||'<div class="empty">まだ評価がありません</div>'}</section><section class="card"><h2>振り返りメモ</h2><label>頑張ったこと</label><textarea data-reflect="hard">${esc(r.hard)}</textarea><label>できるようになったこと・成長したこと</label><textarea data-reflect="improved">${esc(r.improved)}</textarea><label>次に活かしたいこと</label><textarea data-reflect="next">${esc(r.next)}</textarea><label>自由メモ</label><textarea data-reflect="free">${esc(r.free)}</textarea></section>`}
+function dataPage(){return `<h1>データ・設定</h1><p class="sub">記録を大切に保存しておこう。</p><section class="card"><h2>自動保存</h2><p class="tiny">入力した内容は、この端末のブラウザ内に自動保存されます。Safariの履歴やWebサイトデータを消すと記録が消える場合があります。</p><button class="btn" id="export">バックアップを書き出す</button><label>バックアップを復元</label><input type="file" id="import" accept="application/json"></section><section class="card"><h2>学習期間</h2><p>2026年12月12日〜2027年1月13日</p><p class="tiny">別の端末へ移すときは、バックアップを書き出してから復元してね。</p></section><section class="card"><h2>データの初期化</h2><button class="btn danger" id="reset">すべての記録を消去</button></section>`}
+function render(){let el=document.getElementById('app');el.innerHTML=page==='day'?dayPage(selected):({home,calendar,graph,review,data:dataPage}[page]());document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));wire()}
+function go(p){page=p;render();window.scrollTo(0,0)}
+function wire(){
+ document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ document.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{selected=b.dataset.date;go('day')});
+ document.querySelectorAll('[data-target]').forEach(i=>i.onchange=()=>{state.targets[i.dataset.target]=i.value;save()});
+ let tt=document.querySelector('[data-total-target]');if(tt)tt.onchange=()=>{state.totalTarget=tt.value;save();render()};
+ document.querySelectorAll('[data-field]').forEach(i=>i.oninput=()=>{day(selected)[i.dataset.field]=i.value;save()});
+ document.querySelectorAll('[data-key]').forEach(i=>i.onchange=()=>{day(selected)[i.dataset.key]=i.value;save()});
+ document.querySelectorAll('[data-rating]').forEach(b=>b.onclick=()=>{let x=day(selected);x.rating=x.rating===b.dataset.rating?'':b.dataset.rating;save();render()});
+ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{let s=b.dataset.add,i=document.querySelector(`[data-newtask="${s}"]`),v=i.value.trim();if(v){day(selected).tasks[s].push({name:v,done:false});save();render()}});
+ document.querySelectorAll('[data-check]').forEach(i=>i.onchange=()=>{let [s,n]=i.dataset.check.split('|');day(selected).tasks[s][+n].done=i.checked;save();render()});
+ document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{let [s,n]=b.dataset.delete.split('|');day(selected).tasks[s].splice(+n,1);save();render()});
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let [s,n]=b.dataset.edit.split('|'),t=day(selected).tasks[s][+n],v=prompt('タスク名を編集',t.name);if(v!==null&&v.trim()){t.name=v.trim();save();render()}});
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{graphMode=b.dataset.mode;render()});
+ document.querySelectorAll('[data-reflect]').forEach(i=>i.oninput=()=>{state.reflection[i.dataset.reflect]=i.value;save()});
+ let ex=document.getElementById('export');if(ex)ex.onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-study-planner-backup.json';a.click();URL.revokeObjectURL(a.href)};
+ let im=document.getElementById('import');if(im)im.onchange=async()=>{let f=im.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!v.days||!v.targets)throw 0;state={...fresh(),...v};save();render();alert('バックアップを復元しました')}catch(e){alert('バックアップファイルを読み込めませんでした')}};
+ let rs=document.getElementById('reset');if(rs)rs.onclick=()=>{if(confirm('すべての記録を消去しますか？')){state=fresh();save();render()}};
+}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
